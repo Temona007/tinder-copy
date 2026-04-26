@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- No server or build step: open this file in your browser (file:// or drag index.html). -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0c0d" />
+    <title>Finder</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Login -->
+    <div id="view-login" class="view is-active" aria-label="Sign in">
+      <div class="login-wrap">
+        <div class="login-badge" aria-hidden="true">✨</div>
+        <h1 class="login-title">Finder</h1>
+        <p class="login-sub">Meet people nearby. One tap to try the demo — no typing required.</p>
+        <div class="form-card">
+          <label class="label" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" value="morgan@finder.app" autocomplete="email" />
+          <label class="label" for="password">Password</label>
+          <input
+            class="input"
+            type="password"
+            id="password"
+            name="password"
+            value="demo1234"
+            autocomplete="current-password"
+          />
+          <button type="button" class="btn btn-primary" id="btn-login">Enter Finder</button>
+        </div>
+        <p class="login-sub" style="margin-top: 20px; margin-bottom: 0; font-size: 0.85rem">Or try another account:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; max-width: 360px">
+          <button type="button" class="btn btn-ghost" style="margin: 0" data-quick="morgan@finder.app">Morgan (main)</button>
+          <button type="button" class="btn btn-ghost" style="margin: 0" data-quick="admin@finder.app">Admin</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- App -->
+    <div id="view-app" class="view" aria-label="App" hidden>
+      <header class="app-header">
+        <div class="header-placeholder" id="header-left"></div>
+        <h1 id="app-header-title">Finder</h1>
+        <div class="header-placeholder" id="header-right"></div>
+      </header>
+
+      <!-- Discover -->
+      <div id="panel-discover" class="discover-body" role="region" aria-label="Discover">
+        <div class="card-stage" id="card-stage" aria-live="polite"></div>
+        <p class="empty-hint" id="discover-empty" hidden>You’ve seen everyone for now. Check back later.</p>
+        <div class="actions" id="discover-actions" hidden>
+          <button type="button" class="action-btn report" id="btn-open-report" title="Report" aria-label="Report profile">⚑</button>
+          <button type="button" class="action-btn pass" id="btn-pass" aria-label="Pass">✕</button>
+          <button type="button" class="action-btn like" id="btn-like" aria-label="Like">♥</button>
+        </div>
+      </div>
+
+      <!-- Chats (matches) -->
+      <div id="panel-chats" class="scroll-panel" role="region" aria-label="Chats" hidden>
+        <p class="empty-hint" id="chats-empty" hidden>No matches yet. Swipe right on someone you like.</p>
+        <div id="chats-list"></div>
+      </div>
+
+      <!-- Profile -->
+      <div id="panel-profile" class="scroll-panel" role="region" aria-label="Profile" hidden>
+        <div class="profile-hero" id="profile-hero"></div>
+        <button type="button" class="link-btn" id="btn-admin" hidden>Review reports <span class="badge-count" id="admin-badge" hidden>0</span></button>
+        <button type="button" class="link-btn danger" id="btn-logout">Log out</button>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Main">
+        <button type="button" class="nav-item is-active" data-panel="discover" aria-current="page">
+          <span class="icon" aria-hidden="true">◎</span>
+          Discover
+        </button>
+        <button type="button" class="nav-item" data-panel="chats">
+          <span class="icon" aria-hidden="true">💬</span>
+          Chats
+        </button>
+        <button type="button" class="nav-item" data-panel="profile">
+          <span class="icon" aria-hidden="true">☺</span>
+          Profile
+        </button>
+      </nav>
+    </div>
+
+    <!-- Single chat view -->
+    <div id="view-chat" class="view" aria-label="Chat" hidden>
+      <header class="app-header">
+        <button type="button" class="back" id="chat-back" aria-label="Back">‹</button>
+        <span id="panel-header-title">Chat</span>
+        <div class="header-placeholder"></div>
+      </header>
+      <div class="chat-messages" id="chat-messages" role="log"></div>
+      <form class="chat-composer" id="chat-form" autocomplete="off">
+        <input type="text" id="chat-input" placeholder="Message…" enterkeyhint="send" maxlength="2000" />
+        <button type="submit" class="send" aria-label="Send">➤</button>
+      </form>
+    </div>
+
+    <!-- Admin reports -->
+    <div id="view-admin" class="view" aria-label="Admin reports" hidden>
+      <header class="app-header">
+        <button type="button" class="back" id="admin-back" aria-label="Back">‹</button>
+        <h1>Reports</h1>
+        <div class="header-placeholder"></div>
+      </header>
+      <div class="scroll-panel" id="admin-list"></div>
+    </div>
+
+    <!-- Report modal -->
+    <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
+      <div class="modal">
+        <h3 id="report-title">Report profile</h3>
+        <p>Help us keep Finder safe. Reports are stored in this browser for the demo (admin can review if logged in as admin).</p>
+        <label class="label" for="report-reason">Reason</label>
+        <select id="report-reason">
+          <option value="inappropriate">Inappropriate content</option>
+          <option value="spam">Spam or scam</option>
+          <option value="harassment">Harassment</option>
+          <option value="fake">Fake profile</option>
+          <option value="other">Other</option>
+        </select>
+        <label class="label" for="report-details">Details (optional)</label>
+        <textarea id="report-details" placeholder="Anything else we should know?"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="report-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="report-submit">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
